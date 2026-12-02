@@ -1,4 +1,4 @@
-# Arkhron — Party Inspector 0.3.0
+# Arkhron — Party Inspector 0.3.1
 
 [English documentation](README-EN.md)
 
@@ -12,7 +12,7 @@ No Foundry, abra **Módulos Adicionais → Instalar Módulo** e cole o manifesto
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
 ```
 
-Ou baixe o [ZIP da versão 0.3.0](dist/arkhron-party-inspector-v0.3.0.zip) para instalação manual.
+Ou baixe o [ZIP da versão 0.3.1](dist/arkhron-party-inspector-v0.3.1.zip) para instalação manual.
 
 Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules e reabra o aplicativo. Ative o módulo no mundo D&D 5e e recarregue.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — Core ability tiles
+
+- Move ability scores and modifiers into a dedicated primary grid below AC and spell save DC.
+- Default ability visibility enabled for both views; existing field preferences remain configurable.
+
 ## 0.3.0 — Character headers and localization
 
 - Class and level summaries in place of scene names.

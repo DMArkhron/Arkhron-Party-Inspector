@@ -14,6 +14,15 @@
   {{#each hero}}<div class="api-metric" title="{{label}}"><i class="fa-solid {{icon}}"></i><strong>{{value}}</strong><span>{{short}}</span></div>{{/each}}
 </div>
 {{/if}}
+{{#if abilityTiles.length}}
+<div class="api-ability-grid" aria-label="{{arkhronInspectorT "Atributos"}}">
+  {{#each abilityTiles}}
+  <div class="api-ability-tile" title="{{label}}: {{score}} ({{modifier}})">
+    <span>{{label}}</span><strong>{{score}}</strong><small>{{modifier}}</small>
+  </div>
+  {{/each}}
+</div>
+{{/if}}
 {{#each groups}}
 <details class="api-stat-group" data-group="{{id}}" open>
   <summary><span>{{label}}</span><i class="fa-solid fa-chevron-down"></i></summary>

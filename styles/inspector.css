@@ -108,3 +108,8 @@
 .api-config .api-toggle input:focus-visible+span { outline:2px solid var(--api-accent); }
 .api-config .api-config-footer { border-top:1px solid var(--api-line); padding-top:8px; }
 .api-config .api-config-footer [data-save] { background:#2b694c; color:#fff; }
+.api-window .api-ability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.api-window .api-ability-tile { background:var(--api-panel); border:1px solid #ffffff14; border-radius:7px; display:grid; justify-items:center; align-content:center; gap:3px; min-height:65px; padding:6px 3px; }
+.api-window .api-ability-tile>span { color:var(--api-muted); font-size:11px; font-weight:700; }
+.api-window .api-ability-tile>strong { color:var(--api-text); font-size:20px; line-height:1; font-weight:700; }
+.api-window .api-ability-tile>small { color:var(--api-accent); font-size:12px; opacity:1; font-weight:700; }

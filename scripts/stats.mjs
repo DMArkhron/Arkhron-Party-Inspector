@@ -13,8 +13,8 @@ export const FIELDS = [
   ["immunities","Imunidades a dano","Defesas"],["resistances","Resistências a dano","Defesas"],["vulnerabilities","Vulnerabilidades","Defesas"],["conditionImmunities","Imunidades a condições","Defesas"],
   ["conditions","Condições atuais","Combate"],["slots","Espaços de magia","Magia"],["exhaustion","Exaustão","Combate"],["languages","Idiomas","Exploração"],["size","Tamanho","Exploração"]
 ].map(([id,label,group])=>({id,label,group}));
-export const DEFAULT_QUICK=["hp","ac","spellDC","passives","movement","immunities","resistances","vulnerabilities","conditionImmunities","conditions"];
-export const DEFAULT_BOARD=["hp","ac","spellDC","passives","saves","movement","immunities","resistances","vulnerabilities","conditionImmunities"];
+export const DEFAULT_QUICK=["hp","ac","spellDC","abilities","passives","movement","immunities","resistances","vulnerabilities","conditionImmunities","conditions"];
+export const DEFAULT_BOARD=["hp","ac","spellDC","abilities","passives","saves","movement","immunities","resistances","vulnerabilities","conditionImmunities"];
 const arr=v=>Array.isArray(v)?v:v instanceof Set?[...v]:typeof v==="string"&&v?[v]:[];
 function label(map,key,localize) { const d=map?.[key]; return d ? localize(typeof d==="string"?d:d.label??key) : key==="ALL"?"Todos":key; }
 function trait(t,map,localize,bypassMap) {
@@ -79,9 +79,11 @@ export function visualStats(actor, selected, config, localize,tr=x=>x) {
   const percent=Number.isFinite(max)&&max>0&&Number.isFinite(current)?Math.round(Math.max(0,Math.min(1,current/max))*100):0;
   const heroIds=["ac","spellDC","spellAttack","initiative","prof"];
   const hero=rows.filter(r=>heroIds.includes(r.id));
-  const rest=rows.filter(r=>r.id!=="hp"&&!heroIds.includes(r.id));
+  const abilityData=actor?.system?.abilities??{};
+  const abilityTiles=selected.includes("abilities")?Object.entries(abilityLabels).filter(([id])=>abilityData[id]).map(([id,label])=>({id,label:tr(label),score:val(abilityData[id].value),modifier:signed(abilityData[id].mod)})):[];
+  const rest=rows.filter(r=>r.id!=="hp"&&r.id!=="abilities"&&!heroIds.includes(r.id));
   const groups=[...new Set(rest.map(r=>r.group))].map(group=>({id:group,label:tr(group),rows:rest.filter(r=>r.group===group)}));
-  return {hp:hpRow?{value:hpRow.value,percent,level:"healthy"}:null,hero,groups,hasFields:rows.length>0};
+  return {hp:hpRow?{value:hpRow.value,percent,level:"healthy"}:null,hero,abilityTiles,groups,hasFields:rows.length>0};
 }
 export function actorClassSummary(actor,tr=x=>x){
   const classes=arr(actor?.items?.contents??actor?.items).filter(i=>i?.type==="class").map(i=>({name:i.name,level:Number(i.system?.levels??i.system?.level?.value??i.system?.level)})).filter(c=>c.name&&Number.isFinite(c.level)&&c.level>0);

@@ -30,3 +30,10 @@ test("classes, multiclasses e idioma",()=>{
   assert.equal(extractStats({system:{skills:{prc:{passive:13}}}}, {}, x=>x, x=>translate(x,"es")).passives,"Percepción 13");
   assert.equal(visualStats({system:{attributes:{hp:{value:1,max:30}}}},["hp"]).hp.level,"healthy");
 });
+test("atributos aparecem no bloco principal, sem duplicação em perícias",()=>{
+  const actor={system:{abilities:{str:{value:11,mod:0},dex:{value:12,mod:1},wis:{value:18,mod:4}}}};
+  const v=visualStats(actor,["abilities","ac","passives"]);
+  assert.deepEqual(v.abilityTiles.map(x=>[x.label,x.score,x.modifier]),[["FOR","11","+0"],["DES","12","+1"],["SAB","18","+4"]]);
+  assert.ok(!v.groups.flatMap(g=>g.rows).some(r=>r.id==="abilities"));
+  assert.equal(visualStats(actor,["ac"]).abilityTiles.length,0);
+});
