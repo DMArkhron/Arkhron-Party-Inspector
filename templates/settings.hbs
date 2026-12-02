@@ -1,0 +1,12 @@
+<section class="api-settings-body">
+  <header class="api-intro"><i class="fa-solid fa-sliders"></i><div><h2>Informações exibidas</h2><p>Escolha campos independentes para o token e para a visão do grupo.</p></div></header>
+  <label class="api-auto"><input type="checkbox" name="auto" {{#if auto}}checked{{/if}}> Abrir resumo ao selecionar um token</label>
+  <div class="api-check-head"><span>Informação</span><strong>Token</strong><strong>Grupo</strong></div>
+  {{#each groups}}
+  <h3>{{group}}</h3>
+  {{#each fields}}
+  <div class="api-check-row"><label>{{label}}</label><input aria-label="{{label}} — Token" type="checkbox" data-mode="quick" value="{{id}}" {{#if quick}}checked{{/if}}><input aria-label="{{label}} — Grupo" type="checkbox" data-mode="board" value="{{id}}" {{#if board}}checked{{/if}}></div>
+  {{/each}}
+  {{/each}}
+  <footer class="api-actions"><button type="button" data-default><i class="fa-solid fa-rotate-left"></i> Padrões</button><button type="button" data-save><i class="fa-solid fa-check"></i> Salvar</button></footer>
+</section>

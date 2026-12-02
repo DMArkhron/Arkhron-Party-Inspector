@@ -1,0 +1,20 @@
+<section class="api-content">
+  <header class="api-intro"><i class="fa-solid fa-people-group"></i><div><h2>Visão do grupo</h2><p>Fixe os tokens que deseja acompanhar, inclusive NPCs.</p></div></header>
+  <div class="api-actions">
+    <button type="button" data-add><i class="fa-solid fa-plus"></i> Selecionados</button>
+    <button type="button" data-party><i class="fa-solid fa-users"></i> PCs da cena</button>
+    <button type="button" data-settings><i class="fa-solid fa-gear"></i> Campos</button>
+    <button type="button" data-clear><i class="fa-solid fa-trash"></i> Limpar</button>
+  </div>
+  <div class="api-grid">
+    {{#each cards}}
+    <article class="api-card">
+      <header class="api-card-header">{{#unless missing}}<img src="{{image}}" alt="">{{/unless}}<div><h3>{{name}}</h3><small>{{scene}}</small></div><button type="button" data-remove="{{uuid}}" title="Remover do painel"><i class="fa-solid fa-xmark"></i></button></header>
+      {{#if missing}}<p>Este token não está mais disponível. Remova-o e adicione outro.</p>{{else}}
+      <dl class="api-stats">{{#each rows}}<div class="api-stat api-{{id}}"><dt>{{label}}</dt><dd>{{value}}</dd></div>{{else}}<p>Nenhum campo selecionado.</p>{{/each}}</dl>
+      <footer class="api-actions"><button type="button" data-sheet="{{uuid}}"><i class="fa-solid fa-book-open"></i> Ficha</button><button type="button" data-focus="{{uuid}}"><i class="fa-solid fa-location-crosshairs"></i> Localizar</button></footer>
+      {{/if}}
+    </article>
+    {{else}}<div class="api-empty"><i class="fa-solid fa-users"></i><p>Selecione tokens no mapa e clique em Selecionados, ou adicione os PCs da cena.</p></div>{{/each}}
+  </div>
+</section>

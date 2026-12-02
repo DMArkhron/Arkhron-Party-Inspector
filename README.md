@@ -1,1 +1,35 @@
-# Arkhron-Party-Inspector
+# Arkhron — Party Inspector 0.1.0
+
+[English documentation](README-EN.md)
+
+Módulo para o Foundry VTT V14 e D&D 5e (base de dados 5.3.0). Interface em português, exclusiva para mestres. Não modifica fichas, macros, tokens ou dados das campanhas.
+
+## Instalação
+
+No Foundry, abra **Módulos Adicionais → Instalar Módulo** e cole o manifesto:
+
+```text
+https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
+```
+
+Ou baixe o [ZIP da versão 0.1.0](dist/arkhron-party-inspector-v0.1.0.zip) para instalação manual.
+
+Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules e reabra o aplicativo. Ative o módulo no mundo D&D 5e e recarregue.
+
+## Uso
+
+- Selecionar um token abre o painel rápido. Selecione mais de um para comparar.
+- Na barra de ferramentas de tokens, use os ícones de cartão e grupo para abrir os dois painéis manualmente.
+- No painel rápido, **Fixar** adiciona os tokens selecionados ao grupo.
+- Na visão do grupo, **Selecionados** adiciona a seleção atual; **PCs da cena** adiciona personagens com proprietário jogador. Remova cada cartão individualmente ou limpe a lista.
+- **Ficha** abre a ficha; **Localizar** centraliza a câmera se o token estiver na cena atual.
+- Em Configurações do jogo > Configurar módulos > Party Inspector, use **Configurar campos**. Cada painel tem sua seleção independente.
+- Alt+P abre o grupo. A abertura automática pode ser desligada.
+
+As preferências dos campos são configurações locais do cliente; a lista de tokens é salva por mundo e compartilhada entre mestres. O painel usa os UUIDs dos tokens, portanto cópias não vinculadas de NPCs permanecem independentes. Tokens apagados são marcados como indisponíveis. Os campos usam os valores preparados do sistema, e efeitos ativos que modificam esses valores serão refletidos quando o painel atualizar.
+
+CD de magia é a CD geral da ficha, não a CD específica de cada atividade. Um traço sem dados aparece como "—". Resistências condicionais registradas como texto e exceções de propriedades são exibidas quando disponíveis.
+
+## Validação
+
+Testes de extração de dados incluídos. Execute `node --test tests/stats.test.mjs` dentro da pasta do módulo. O Foundry completo não foi executado no ambiente de desenvolvimento; teste primeiro em um mundo de sandbox.

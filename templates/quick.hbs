@@ -1,0 +1,9 @@
+<section class="api-content">
+  <div class="api-actions"><button type="button" data-pin><i class="fa-solid fa-thumbtack"></i> Fixar</button><button type="button" data-board><i class="fa-solid fa-people-group"></i> Grupo</button><button type="button" data-settings title="Configurar"><i class="fa-solid fa-gear"></i></button></div>
+  {{#each cards}}
+  <article class="api-card">
+    <header class="api-card-header"><img src="{{image}}" alt=""><div><h3>{{name}}</h3><small>{{scene}}</small></div></header>
+    <dl class="api-stats">{{#each rows}}<div class="api-stat api-{{id}}"><dt>{{label}}</dt><dd>{{value}}</dd></div>{{else}}<p>Nenhum campo selecionado.</p>{{/each}}</dl>
+  </article>
+  {{else}}<div class="api-empty"><i class="fa-solid fa-crosshairs"></i><p>Selecione um token na cena.</p></div>{{/each}}
+</section>
