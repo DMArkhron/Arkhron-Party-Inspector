@@ -1,4 +1,4 @@
-# Arkhron — Party Inspector 0.3.1
+# Arkhron — Party Inspector 0.3.2
 
 [English documentation](README-EN.md)
 
@@ -12,14 +12,14 @@ No Foundry, abra **Módulos Adicionais → Instalar Módulo** e cole o manifesto
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
 ```
 
-Ou baixe o [ZIP da versão 0.3.1](dist/arkhron-party-inspector-v0.3.1.zip) para instalação manual.
+Ou baixe o [ZIP da versão 0.3.2](dist/arkhron-party-inspector-v0.3.2.zip) para instalação manual. Requer [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) 0.2.0 ou superior habilitado.
 
 Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules e reabra o aplicativo. Ative o módulo no mundo D&D 5e e recarregue.
 
 ## Uso
 
 - Selecionar um token abre o painel rápido. Selecione mais de um para comparar.
-- Na barra de ferramentas de tokens, use os ícones de cartão e grupo para abrir os dois painéis manualmente.
+- Na aba Arkhron Hub (dragão), use os ícones de cartão, grupo e ajustes para abrir os painéis individual, de grupo e de configuração.
 - No painel rápido, **Fixar** adiciona os tokens selecionados ao grupo.
 - Na visão do grupo, **Selecionados** adiciona a seleção atual; **PCs da cena** adiciona personagens com proprietário jogador. Remova cada cartão individualmente ou limpe a lista.
 - Arraste fichas diretamente do diretório de Atores para a janela do grupo. Elas permanecem disponíveis mesmo sem tokens na cena.

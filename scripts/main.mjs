@@ -141,12 +141,6 @@ Hooks.once("init",()=>{
   game.settings.registerMenu(ID,"options",{name:tr("Campos do Party Inspector"),label:tr("Configurar campos"),hint:tr("Escolha independentemente os campos exibidos em cada painel."),icon:"fa-solid fa-sliders",type:InspectorSettings,restricted:true});
   game.keybindings.register(ID,"board",{name:tr("Abrir painel do grupo"),editable:[{key:"KeyP",modifiers:["Alt"]}],onDown:()=>{if(!isGM())return false;openBoard();return true;},restricted:true});
 });
-Hooks.on("getSceneControlButtons",controls=>{
-  if(!isGM()||!controls.tokens?.tools)return;
-  const tools=controls.tokens.tools;
-  tools["api-board"]={name:"api-board",title:"Party Inspector — Grupo",icon:"fa-solid fa-people-group",order:Object.keys(tools).length,button:true,visible:true,onChange:openBoard};
-  tools["api-quick"]={name:"api-quick",title:"Party Inspector — Token",icon:"fa-solid fa-address-card",order:Object.keys(tools).length+1,button:true,visible:true,onChange:openQuick};
-});
 Hooks.on("controlToken",(_token,controlled)=>{
   if(!isGM())return;
   if(controlled&&get("autoOpen"))openQuick();

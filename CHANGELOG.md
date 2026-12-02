@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — Arkhron Hub
+
+- Requires Arkhron Hub 0.2.0 or newer.
+- Moves all scene toolbar controls into the Hub, retaining automatic token inspection and keyboard shortcut.
+
 ## 0.3.1 — Core ability tiles
 
 - Move ability scores and modifiers into a dedicated primary grid below AC and spell save DC.
