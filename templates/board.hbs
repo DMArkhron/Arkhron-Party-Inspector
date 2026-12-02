@@ -1,23 +1,23 @@
 <section class="api-content api-board-body">
   <div class="api-toolbar">
-    <div><h2>Grupo <span class="api-count">{{count}}</span></h2><p>Resumo em tempo real</p></div>
-    <input type="search" data-search placeholder="Buscar personagem..." aria-label="Buscar personagem">
-    <button type="button" data-settings title="Configurar campos"><i class="fa-solid fa-sliders"></i> Campos</button>
-    <button type="button" data-clear title="Limpar painel"><i class="fa-solid fa-trash"></i></button>
+    <div><h2>{{arkhronInspectorT "Grupo"}} <span class="api-count">{{count}}</span></h2><p>{{arkhronInspectorT "Resumo em tempo real"}}</p></div>
+    <input type="search" data-search placeholder="{{arkhronInspectorT "Buscar personagem..."}}" aria-label="{{arkhronInspectorT "Buscar personagem..."}}">
+    <button type="button" data-settings title="{{arkhronInspectorT "Configurar campos"}}"><i class="fa-solid fa-sliders"></i> {{arkhronInspectorT "Campos"}}</button>
+    <button type="button" data-clear title="{{arkhronInspectorT "Limpar painel"}}"><i class="fa-solid fa-trash"></i></button>
   </div>
   <div class="api-dropzone">
-    <i class="fa-solid fa-file-import"></i><div><strong>Arraste fichas para cá</strong><small>Diretório de Atores • ou selecione tokens no mapa</small></div>
-    <div class="api-actions"><button type="button" data-add><i class="fa-solid fa-plus"></i> Selecionados</button><button type="button" data-party><i class="fa-solid fa-users"></i> PCs da cena</button></div>
+    <i class="fa-solid fa-file-import"></i><div><strong>{{arkhronInspectorT "Arraste fichas para cá"}}</strong><small>{{arkhronInspectorT "Diretório de Atores • ou selecione tokens no mapa"}}</small></div>
+    <div class="api-actions"><button type="button" data-add><i class="fa-solid fa-plus"></i> {{arkhronInspectorT "Selecionados"}}</button><button type="button" data-party><i class="fa-solid fa-users"></i> {{arkhronInspectorT "PCs da cena"}}</button></div>
   </div>
   <div class="api-grid">
     {{#each cards}}
     <article class="api-card" data-card-name="{{name}}" data-card-uuid="{{uuid}}">
       {{#if missing}}
-      <header class="api-card-header"><div><h3>{{name}}</h3><small>Documento removido ou indisponível</small></div><button type="button" data-remove="{{uuid}}" title="Remover"><i class="fa-solid fa-xmark"></i></button></header>
+      <header class="api-card-header"><div><h3>{{name}}</h3><small>{{arkhronInspectorT "Documento removido ou indisponível"}}</small></div><button type="button" data-remove="{{uuid}}" title="{{arkhronInspectorT "Remover"}}"><i class="fa-solid fa-xmark"></i></button></header>
       {{else}}
       {{> "modules/arkhron-party-inspector/templates/card.hbs" board=true}}
       {{/if}}
     </article>
-    {{else}}<div class="api-empty"><i class="fa-solid fa-users"></i><p>Seu grupo ainda está vazio.</p><small>Arraste uma ficha ou adicione os tokens selecionados.</small></div>{{/each}}
+    {{else}}<div class="api-empty"><i class="fa-solid fa-users"></i><p>{{arkhronInspectorT "Seu grupo ainda está vazio."}}</p><small>{{arkhronInspectorT "Arraste uma ficha ou adicione os tokens selecionados."}}</small></div>{{/each}}
   </div>
 </section>

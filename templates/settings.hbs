@@ -1,12 +1,22 @@
-<section class="api-settings-body">
-  <header class="api-intro"><i class="fa-solid fa-sliders"></i><div><h2>Informações exibidas</h2><p>Escolha campos independentes para o token e para a visão do grupo.</p></div></header>
-  <label class="api-auto"><input type="checkbox" name="auto" {{#if auto}}checked{{/if}}> Abrir resumo ao selecionar um token</label>
-  <div class="api-check-head"><span>Informação</span><strong>Token</strong><strong>Grupo</strong></div>
-  {{#each groups}}
-  <h3>{{group}}</h3>
-  {{#each fields}}
-  <div class="api-check-row"><label>{{label}}</label><input aria-label="{{label}} — Token" type="checkbox" data-mode="quick" value="{{id}}" {{#if quick}}checked{{/if}}><input aria-label="{{label}} — Grupo" type="checkbox" data-mode="board" value="{{id}}" {{#if board}}checked{{/if}}></div>
-  {{/each}}
-  {{/each}}
-  <footer class="api-actions"><button type="button" data-default><i class="fa-solid fa-rotate-left"></i> Padrões</button><button type="button" data-save><i class="fa-solid fa-check"></i> Salvar</button></footer>
+<section class="api-settings-body api-settings-visual">
+  <header class="api-intro"><i class="fa-solid fa-sliders"></i><div><h2>{{arkhronInspectorT "Informações exibidas"}}</h2><p>{{arkhronInspectorT "Escolha os campos de cada painel."}}</p></div></header>
+  <label class="api-auto api-auto-card"><i class="fa-solid fa-crosshairs"></i><span>{{arkhronInspectorT "Abrir resumo ao selecionar um token"}}</span><input type="checkbox" name="auto" {{#if auto}}checked{{/if}}></label>
+  <div class="api-mode-grid">
+    <article class="api-mode"><div class="api-mode-head"><i class="fa-solid fa-address-card"></i><strong>{{arkhronInspectorT "Painel rápido"}}</strong><span data-count="quick" class="api-count"></span></div><div class="api-actions"><button type="button" data-bulk="all" data-target="quick">{{arkhronInspectorT "Selecionar todos"}}</button><button type="button" data-bulk="none" data-target="quick">{{arkhronInspectorT "Limpar seleção"}}</button></div></article>
+    <article class="api-mode"><div class="api-mode-head"><i class="fa-solid fa-people-group"></i><strong>{{arkhronInspectorT "Visão do grupo"}}</strong><span data-count="board" class="api-count"></span></div><div class="api-actions"><button type="button" data-bulk="all" data-target="board">{{arkhronInspectorT "Selecionar todos"}}</button><button type="button" data-bulk="none" data-target="board">{{arkhronInspectorT "Limpar seleção"}}</button></div></article>
+  </div>
+  <div class="api-fields-scroll">
+    {{#each groups}}
+    <details class="api-config-group" open>
+      <summary><strong>{{group}}</strong><i class="fa-solid fa-chevron-down"></i></summary>
+      <div class="api-config-fields">{{#each fields}}
+        <div class="api-config-field"><span>{{label}}</span><div class="api-field-switches">
+          <label class="api-toggle"><input aria-label="{{label}} — {{arkhronInspectorT "Token"}}" type="checkbox" data-mode="quick" value="{{id}}" {{#if quick}}checked{{/if}}><span><i class="fa-solid fa-address-card"></i>{{arkhronInspectorT "Token"}}</span></label>
+          <label class="api-toggle"><input aria-label="{{label}} — {{arkhronInspectorT "Grupo"}}" type="checkbox" data-mode="board" value="{{id}}" {{#if board}}checked{{/if}}><span><i class="fa-solid fa-people-group"></i>{{arkhronInspectorT "Grupo"}}</span></label>
+        </div></div>
+      {{/each}}</div>
+    </details>
+    {{/each}}
+  </div>
+  <footer class="api-actions api-config-footer"><button type="button" data-default><i class="fa-solid fa-rotate-left"></i> {{arkhronInspectorT "Padrões"}}</button><button type="button" data-save><i class="fa-solid fa-check"></i> {{arkhronInspectorT "Salvar"}}</button></footer>
 </section>

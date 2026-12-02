@@ -24,19 +24,19 @@ function trait(t,map,localize,bypassMap) {
   if(a.length&&arr(t.bypasses).length) a.push("Exceto: "+arr(t.bypasses).map(k=>label(bypassMap,k,localize)).join(", "));
   return a.join("; ")||dash;
 }
-function speeds(source,labels,units,includeZero=false) {
+function speeds(source,labels,units,includeZero=false,tr=x=>x) {
   if(!source) return dash;
   const data=source.speeds??source.ranges??source;
-  const values=Object.entries(labels).filter(([k])=>num(data[k])&&(Number(data[k])>0||(includeZero&&k==="walk"))).map(([k,l])=>l+" "+data[k]+" "+units);
-  if(source.hover) values.push("Pairar");
+  const values=Object.entries(labels).filter(([k])=>num(data[k])&&(Number(data[k])>0||(includeZero&&k==="walk"))).map(([k,l])=>tr(l)+" "+data[k]+" "+units);
+  if(source.hover) values.push(tr("Pairar"));
   if(source.special) values.push(String(source.special));
   return values.join(" · ")||dash;
 }
-export function extractStats(actor, config={}, localize=x=>x) {
+export function extractStats(actor, config={}, localize=x=>x,tr=x=>x) {
   const s=actor?.system??{}, a=s.attributes??{}, hp=a.hp??{}, t=s.traits??{}, abilities=s.abilities??{}, skills=s.skills??{};
-  const units=u=>({ft:"pés",m:"m",mi:"mi",km:"km"}[u]??u??"");
-  const passive=keys=>keys.filter(k=>skills[k]).map(k=>skillLabels[k]+" "+val(skills[k].passive)).join(" · ")||dash;
-  const slotList=Object.entries(s.spells??{}).filter(([k,v])=>(/^spell[1-9]$/.test(k)||k==="pact")&&num(v?.max)&&Number(v.max)>0).map(([k,v])=>(k==="pact"?"Pacto":k.slice(5)+"º")+" "+val(v.value)+"/"+val(v.max));
+  const units=u=>tr({ft:"pés",m:"m",mi:"mi",km:"km"}[u]??u??"");
+  const passive=keys=>keys.filter(k=>skills[k]).map(k=>tr(skillLabels[k])+" "+val(skills[k].passive)).join(" · ")||dash;
+  const slotList=Object.entries(s.spells??{}).filter(([k,v])=>(/^spell[1-9]$/.test(k)||k==="pact")&&num(v?.max)&&Number(v.max)>0).map(([k,v])=>(k==="pact"?tr("Pacto"):k.slice(5)+"º")+" "+val(v.value)+"/"+val(v.max));
   const hasSpell=a.spellcasting||arr(actor?.items?.contents??actor?.items).some(i=>i?.type==="spell")||slotList.length;
   const dc=hasSpell?(a.spell?.dc??a.spelldc??abilities[a.spellcasting]?.dc):null;
   const attack=a.spell?.attack?.value??a.spell?.attack?.total??a.spell?.attack;
@@ -44,16 +44,16 @@ export function extractStats(actor, config={}, localize=x=>x) {
     hp:num(hp.value)?val(hp.value)+"/"+val(hp.effectiveMax??hp.max)+(Number(hp.temp)>0?" (+"+hp.temp+" temp.)":""):dash,
     ac:val(a.ac?.value??a.ac),spellDC:val(dc),spellAttack:hasSpell?signed(attack):dash,initiative:signed(a.init?.total??a.init?.mod),prof:signed(a.prof),
     passives:passive(["prc","ins","inv"]),allPassives:passive(Object.keys(skillLabels)),
-    abilities:Object.entries(abilityLabels).filter(([k])=>abilities[k]).map(([k,l])=>l+" "+val(abilities[k].value)+" ("+signed(abilities[k].mod)+")").join(" · ")||dash,
-    saves:Object.entries(abilityLabels).filter(([k])=>abilities[k]).map(([k,l])=>l+" "+signed(abilities[k].save?.value??abilities[k].save)).join(" · ")||dash,
-    movement:speeds(a.movement,movementLabels,units(a.movement?.units),true),senses:speeds(a.senses,senseLabels,units(a.senses?.units)),
+    abilities:Object.entries(abilityLabels).filter(([k])=>abilities[k]).map(([k,l])=>tr(l)+" "+val(abilities[k].value)+" ("+signed(abilities[k].mod)+")").join(" · ")||dash,
+    saves:Object.entries(abilityLabels).filter(([k])=>abilities[k]).map(([k,l])=>tr(l)+" "+signed(abilities[k].save?.value??abilities[k].save)).join(" · ")||dash,
+    movement:speeds(a.movement,movementLabels,units(a.movement?.units),true,tr),senses:speeds(a.senses,senseLabels,units(a.senses?.units),false,tr),
     immunities:trait(t.di,config.damageTypes,localize,config.itemProperties),resistances:trait(t.dr,config.damageTypes,localize,config.itemProperties),vulnerabilities:trait(t.dv,config.damageTypes,localize,config.itemProperties),conditionImmunities:trait(t.ci,config.conditionTypes??config.conditions,localize),
     conditions:arr(actor?.statuses).map(k=>label(config.conditionTypes??config.conditions,k,localize)).join(", ")||dash,
     slots:slotList.join(" · ")||dash,exhaustion:val(a.exhaustion),languages:[...arr(t.languages?.labels?.languages),...arr(t.languages?.labels?.ranged)].join("; ")||trait(t.languages,config.languages,localize),size:label(config.actorSizes,t.size??dash,localize)
   };
 }
-export function fieldRows(actor,selected,config,localize) {
-  const stats=extractStats(actor,config,localize);
+export function fieldRows(actor,selected,config,localize,tr=x=>x) {
+  const stats=extractStats(actor,config,localize,tr);
   return FIELDS.filter(f=>selected.includes(f.id)).map(f=>({...f,value:stats[f.id]}));
 }
 const VISUAL = {
@@ -63,16 +63,16 @@ const VISUAL = {
   immunities:["Imunidades","fa-shield"],resistances:["Resistências","fa-shield-halved"],vulnerabilities:["Vulnerabilidades","fa-heart-crack"],conditionImmunities:["Imunidades a condições","fa-ban"],
   conditions:["Condições","fa-circle-exclamation"],slots:["Espaços de magia","fa-wand-sparkles"],exhaustion:["Exaustão","fa-hourglass-half"],languages:["Idiomas","fa-language"],size:["Tamanho","fa-expand"]
 };
-export function visualStats(actor, selected, config, localize) {
-  const rows=fieldRows(actor,selected,config,localize).map(r=>{
+export function visualStats(actor, selected, config, localize,tr=x=>x) {
+  const rows=fieldRows(actor,selected,config,localize,tr).map(r=>{
     const [short,icon]=VISUAL[r.id]??[r.label,"fa-circle-info"];
     const split=["passives","allPassives","abilities","saves","movement","senses","slots"].includes(r.id);
     const tags=["immunities","resistances","vulnerabilities","conditionImmunities","conditions","languages"].includes(r.id);
     const parts=(r.value==="—"?[]:split?r.value.split(" · "):tags?r.value.split(/;\s+|,\s+/):[]).map(str=>{
-      const m=split?str.match(/^(.*?)\s+([+-]?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?(?:\s+\([^)]*\))?(?:\s+(?:pés|m|km|mi))?)$/):null;
+      const m=split?str.match(/^(.*?)\s+([+-]?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?(?:\s+\([^)]*\))?(?:\s+(?:pés|ft|pies|фт|m|km|mi))?)$/):null;
       return m?{label:m[1],value:m[2]}:{label:str};
     });
-    return {...r,short,icon,parts,hasParts:parts.length>0,empty:r.value==="—"};
+    return {...r,label:tr(r.label),short:tr(short),icon,parts,hasParts:parts.length>0,empty:r.value==="—"};
   });
   const hpRow=rows.find(r=>r.id==="hp"), hp=actor?.system?.attributes?.hp??{};
   const max=Number(hp.effectiveMax??hp.max),current=Number(hp.value);
@@ -80,6 +80,17 @@ export function visualStats(actor, selected, config, localize) {
   const heroIds=["ac","spellDC","spellAttack","initiative","prof"];
   const hero=rows.filter(r=>heroIds.includes(r.id));
   const rest=rows.filter(r=>r.id!=="hp"&&!heroIds.includes(r.id));
-  const groups=[...new Set(rest.map(r=>r.group))].map(label=>({label,rows:rest.filter(r=>r.group===label)}));
-  return {hp:hpRow?{value:hpRow.value,percent,level:percent>65?"healthy":percent>30?"wounded":"critical"}:null,hero,groups,hasFields:rows.length>0};
+  const groups=[...new Set(rest.map(r=>r.group))].map(group=>({id:group,label:tr(group),rows:rest.filter(r=>r.group===group)}));
+  return {hp:hpRow?{value:hpRow.value,percent,level:"healthy"}:null,hero,groups,hasFields:rows.length>0};
+}
+export function actorClassSummary(actor,tr=x=>x){
+  const classes=arr(actor?.items?.contents??actor?.items).filter(i=>i?.type==="class").map(i=>({name:i.name,level:Number(i.system?.levels??i.system?.level?.value??i.system?.level)})).filter(c=>c.name&&Number.isFinite(c.level)&&c.level>0);
+  if(classes.length){
+    const total=classes.reduce((sum,c)=>sum+c.level,0);
+    return classes.map(c=>c.name+" "+tr("Nv.")+" "+c.level).join(" / ")+(classes.length>1?" · "+tr("Nível")+" "+total:"");
+  }
+  const details=actor?.system?.details??{};
+  const level=details.level?.value??details.level;
+  if(actor?.type==="npc"&&num(details.cr))return tr("ND")+" "+details.cr;
+  return num(level)&&Number(level)>0?tr("Nível")+" "+level:tr("Sem classe");
 }

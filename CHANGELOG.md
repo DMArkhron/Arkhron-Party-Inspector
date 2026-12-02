@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Character headers and localization
+
+- Class and level summaries in place of scene names.
+- Consistently green hit point bars.
+- Interactive configuration groups, field toggles, counts and bulk selection.
+- Independent module language setting: Portuguese, English, Spanish and Russian.
+
 ## 0.2.0 — Visual inspector
 
 - Drag and drop world actors onto the party board, even without scene tokens.

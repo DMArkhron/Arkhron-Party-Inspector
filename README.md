@@ -1,4 +1,4 @@
-# Arkhron — Party Inspector 0.2.0
+# Arkhron — Party Inspector 0.3.0
 
 [English documentation](README-EN.md)
 
@@ -12,7 +12,7 @@ No Foundry, abra **Módulos Adicionais → Instalar Módulo** e cole o manifesto
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
 ```
 
-Ou baixe o [ZIP da versão 0.2.0](dist/arkhron-party-inspector-v0.2.0.zip) para instalação manual.
+Ou baixe o [ZIP da versão 0.3.0](dist/arkhron-party-inspector-v0.3.0.zip) para instalação manual.
 
 Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules e reabra o aplicativo. Ative o módulo no mundo D&D 5e e recarregue.
 
@@ -27,6 +27,8 @@ Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules 
 - **Ficha** abre a ficha; **Localizar** centraliza a câmera se o token estiver na cena atual.
 - Em Configurações do jogo > Configurar módulos > Party Inspector, use **Configurar campos**. Cada painel tem sua seleção independente.
 - Alt+P abre o grupo. A abertura automática pode ser desligada.
+- O cabeçalho exibe classe(s) e níveis individuais; NPCs sem classes exibem ND quando disponível. As barras de PV são sempre verdes.
+- Selecione o idioma do módulo nas configurações: Português (Brasil), English, Español ou Русский. Recarregue quando solicitado. Nomes de fichas, classes e texto personalizado são mantidos conforme os dados do mundo.
 
 As preferências dos campos são configurações locais do cliente; a lista de tokens é salva por mundo e compartilhada entre mestres. O painel usa os UUIDs dos tokens, portanto cópias não vinculadas de NPCs permanecem independentes. Tokens apagados são marcados como indisponíveis. Os campos usam os valores preparados do sistema, e efeitos ativos que modificam esses valores serão refletidos quando o painel atualizar.
 
