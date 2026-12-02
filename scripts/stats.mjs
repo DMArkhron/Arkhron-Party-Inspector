@@ -56,3 +56,30 @@ export function fieldRows(actor,selected,config,localize) {
   const stats=extractStats(actor,config,localize);
   return FIELDS.filter(f=>selected.includes(f.id)).map(f=>({...f,value:stats[f.id]}));
 }
+const VISUAL = {
+  hp:["PV","fa-heart-pulse"],ac:["CA","fa-shield-halved"],spellDC:["CD de magia","fa-wand-sparkles"],spellAttack:["Ataque mágico","fa-wand-magic"],
+  initiative:["Iniciativa","fa-bolt"],prof:["Proficiência","fa-star"],passives:["Passivas","fa-eye"],allPassives:["Todas as passivas","fa-eye"],
+  abilities:["Atributos","fa-dice-d20"],saves:["Salvaguardas","fa-shield"],movement:["Deslocamento","fa-shoe-prints"],senses:["Sentidos","fa-eye"],
+  immunities:["Imunidades","fa-shield"],resistances:["Resistências","fa-shield-halved"],vulnerabilities:["Vulnerabilidades","fa-heart-crack"],conditionImmunities:["Imunidades a condições","fa-ban"],
+  conditions:["Condições","fa-circle-exclamation"],slots:["Espaços de magia","fa-wand-sparkles"],exhaustion:["Exaustão","fa-hourglass-half"],languages:["Idiomas","fa-language"],size:["Tamanho","fa-expand"]
+};
+export function visualStats(actor, selected, config, localize) {
+  const rows=fieldRows(actor,selected,config,localize).map(r=>{
+    const [short,icon]=VISUAL[r.id]??[r.label,"fa-circle-info"];
+    const split=["passives","allPassives","abilities","saves","movement","senses","slots"].includes(r.id);
+    const tags=["immunities","resistances","vulnerabilities","conditionImmunities","conditions","languages"].includes(r.id);
+    const parts=(r.value==="—"?[]:split?r.value.split(" · "):tags?r.value.split(/;\s+|,\s+/):[]).map(str=>{
+      const m=split?str.match(/^(.*?)\s+([+-]?\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?(?:\s+\([^)]*\))?(?:\s+(?:pés|m|km|mi))?)$/):null;
+      return m?{label:m[1],value:m[2]}:{label:str};
+    });
+    return {...r,short,icon,parts,hasParts:parts.length>0,empty:r.value==="—"};
+  });
+  const hpRow=rows.find(r=>r.id==="hp"), hp=actor?.system?.attributes?.hp??{};
+  const max=Number(hp.effectiveMax??hp.max),current=Number(hp.value);
+  const percent=Number.isFinite(max)&&max>0&&Number.isFinite(current)?Math.round(Math.max(0,Math.min(1,current/max))*100):0;
+  const heroIds=["ac","spellDC","spellAttack","initiative","prof"];
+  const hero=rows.filter(r=>heroIds.includes(r.id));
+  const rest=rows.filter(r=>r.id!=="hp"&&!heroIds.includes(r.id));
+  const groups=[...new Set(rest.map(r=>r.group))].map(label=>({label,rows:rest.filter(r=>r.group===label)}));
+  return {hp:hpRow?{value:hpRow.value,percent,level:percent>65?"healthy":percent>30?"wounded":"critical"}:null,hero,groups,hasFields:rows.length>0};
+}

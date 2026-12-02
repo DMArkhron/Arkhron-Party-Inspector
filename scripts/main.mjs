@@ -1,4 +1,4 @@
-import {FIELDS,DEFAULT_QUICK,DEFAULT_BOARD,fieldRows} from "./stats.mjs";
+import {FIELDS,DEFAULT_QUICK,DEFAULT_BOARD,visualStats} from "./stats.mjs";
 const ID="arkhron-party-inspector";
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
 const Base=HandlebarsApplicationMixin(ApplicationV2);
@@ -30,48 +30,84 @@ class InspectorSettings extends Base {
   }
 }
 function card(doc,fields){
-  const actor=doc?.actor;
+  const isActor=doc?.documentName==="Actor";
+  const actor=isActor?doc:doc?.actor;
   if(!actor)return null;
-  return {uuid:doc.uuid,name:doc.name??actor.name,image:doc.texture?.src??actor.img,scene:doc.parent?.name??"",rows:fieldRows(actor,fields,CONFIG.DND5E,localize)};
+  const token=isActor?(canvas.tokens?.placeables??[]).find(t=>t.actor?.uuid===actor.uuid):doc.object;
+  return {uuid:doc.uuid,name:doc.name??actor.name,image:(isActor?actor.img:doc.texture?.src)??actor.img??"icons/svg/mystery-man.svg",
+    scene:isActor?(token?canvas.scene?.name:"Ficha • sem token na cena"):doc.parent?.name??"",actorCard:isActor,canFocus:isActor?!!token:doc.parent?.id===canvas.scene?.id,
+    ...visualStats(actor,fields,CONFIG.DND5E,localize)};
+}
+async function addDocuments(docs){
+  const ids=docs.filter(d=>d&&((d.documentName==="Actor"&&!d.pack)||(d.documentName==="Token"&&d.actor))).map(d=>d.uuid);
+  if(!ids.length){ui.notifications.warn("Arraste uma ficha de ator do mundo ou selecione um token.");return;}
+  await set("roster",[...new Set([...get("roster"),...ids])]);openBoard();
 }
 async function addTokens(tokens){
   const ids=tokens.map(tokenUuid).filter(Boolean);
   if(!ids.length){ui.notifications.warn("Selecione pelo menos um token na cena.");return;}
-  await set("roster",[...new Set([...get("roster"),...ids])]);
-  openBoard();
+  await addDocuments(tokens.map(t=>t.document));
+}
+async function dropActor(event){
+  event.preventDefault();event.stopPropagation();
+  try{
+    const Editor=foundry.applications.ux.TextEditor.implementation??foundry.applications.ux.TextEditor;
+    const data=Editor.getDragEventData(event);
+    if(!["Actor","Token"].includes(data?.type)||!data.uuid)return ui.notifications.warn("Arraste uma ficha de ator do diretório de Atores.");
+    const doc=await fromUuid(data.uuid);await addDocuments([doc]);
+  }catch(error){console.error(ID,error);ui.notifications.warn("Não foi possível adicionar esta ficha.");}
+}
+const CARD_TEMPLATE="modules/"+ID+"/templates/card.hbs";
+function bindCardGroups(app){
+  app.closedGroups??=new Set();
+  for(const group of app.element.querySelectorAll("details[data-group]")){
+    const key=group.closest("[data-card-uuid]")?.dataset.cardUuid+"::"+group.dataset.group;
+    group.open=!app.closedGroups.has(key);
+    group.addEventListener("toggle",()=>{if(group.open)app.closedGroups.delete(key);else app.closedGroups.add(key);});
+  }
 }
 class Quick extends Base {
   static DEFAULT_OPTIONS={id:"api-quick",window:{title:"Party Inspector — Token",resizable:true},position:{width:345,height:520,left:92,top:110},classes:["api-window","api-quick"]};
-  static PARTS={main:{template:"modules/"+ID+"/templates/quick.hbs"}};
+  static PARTS={main:{template:"modules/"+ID+"/templates/quick.hbs",templates:[CARD_TEMPLATE]}};
   async _prepareContext(){return {cards:selected().map(t=>card(t.document,get("quickFields"))).filter(Boolean)};}
   _onRender(context,options){
     super._onRender(context,options);
+    bindCardGroups(this);
     this.element.querySelector("[data-pin]")?.addEventListener("click",()=>addTokens(selected()));
     this.element.querySelector("[data-board]")?.addEventListener("click",openBoard);
     this.element.querySelector("[data-settings]")?.addEventListener("click",openSettings);
   }
 }
 class Board extends Base {
-  static DEFAULT_OPTIONS={id:"api-board",window:{title:"Party Inspector — Grupo",resizable:true},position:{width:850,height:580},classes:["api-window","api-board"]};
-  static PARTS={main:{template:"modules/"+ID+"/templates/board.hbs"}};
+  static DEFAULT_OPTIONS={id:"api-board",window:{title:"Party Inspector — Grupo",resizable:true},position:{width:970,height:650},classes:["api-window","api-board"]};
+  static PARTS={main:{template:"modules/"+ID+"/templates/board.hbs",templates:[CARD_TEMPLATE]}};
   async _prepareContext(){
     const fields=get("boardFields");
     const cards=await Promise.all(get("roster").map(async uuid=>{
-      try {const d=await fromUuid(uuid);return d?.documentName==="Token"&&d.actor?card(d,fields):{uuid,name:"Token indisponível",missing:true};}
+      try {const d=await fromUuid(uuid);return (d?.documentName==="Actor"||d?.documentName==="Token"&&d.actor)?card(d,fields):{uuid,name:"Ficha ou token indisponível",missing:true};}
       catch{return {uuid,name:"Token indisponível",missing:true};}
     }));
-    return {cards};
+    return {cards,count:cards.length};
   }
   _onRender(context,options){
     super._onRender(context,options);
+    bindCardGroups(this);
     const el=this.element;
+    const root=el.querySelector(".api-board-body");
+    root.addEventListener("dragover",event=>{event.preventDefault();event.dataTransfer.dropEffect="copy";root.classList.add("api-dragging");});
+    root.addEventListener("dragleave",event=>{if(!root.contains(event.relatedTarget))root.classList.remove("api-dragging");});
+    root.addEventListener("drop",event=>{root.classList.remove("api-dragging");dropActor(event);});
+    const search=el.querySelector("[data-search]");
+    search.value=this.searchTerm??"";
+    const filter=()=>{this.searchTerm=search.value;const term=search.value.toLocaleLowerCase("pt-BR").trim();for(const c of el.querySelectorAll("[data-card-name]"))c.hidden=!c.dataset.cardName.toLocaleLowerCase("pt-BR").includes(term);};
+    search.addEventListener("input",filter);filter();
     el.querySelector("[data-add]").addEventListener("click",()=>addTokens(selected()));
     el.querySelector("[data-party]").addEventListener("click",()=>addTokens((canvas.tokens?.placeables??[]).filter(t=>t.actor?.type==="character"&&t.actor.hasPlayerOwner)));
     el.querySelector("[data-clear]").addEventListener("click",async()=>{if(await foundry.applications.api.DialogV2.confirm({window:{title:"Limpar painel?"},content:"<p>Remover todos os tokens do painel? As fichas não serão alteradas.</p>"})){await set("roster",[]);refresh();}});
     el.querySelector("[data-settings]").addEventListener("click",openSettings);
     for(const button of el.querySelectorAll("[data-remove]"))button.addEventListener("click",async()=>{await set("roster",get("roster").filter(u=>u!==button.dataset.remove));refresh();});
-    for(const button of el.querySelectorAll("[data-sheet]"))button.addEventListener("click",async()=>{const doc=await fromUuid(button.dataset.sheet);doc?.actor?.sheet?.render(true);});
-    for(const button of el.querySelectorAll("[data-focus]"))button.addEventListener("click",async()=>{const d=await fromUuid(button.dataset.focus);if(d?.parent?.id!==canvas.scene?.id){ui.notifications.info("O token está em outra cena.");return;}const t=d.object;if(t){await canvas.animatePan({x:t.center.x,y:t.center.y});}});
+    for(const button of el.querySelectorAll("[data-sheet]"))button.addEventListener("click",async()=>{const doc=await fromUuid(button.dataset.sheet);(doc?.documentName==="Actor"?doc:doc?.actor)?.sheet?.render(true);});
+    for(const button of el.querySelectorAll("[data-focus]"))button.addEventListener("click",async()=>{const d=await fromUuid(button.dataset.focus);const t=d?.documentName==="Actor"?(canvas.tokens?.placeables??[]).find(p=>p.actor?.uuid===d.uuid):d?.parent?.id===canvas.scene?.id?d.object:null;if(t){await canvas.animatePan({x:t.center.x,y:t.center.y});}else ui.notifications.info("Nenhum token desta ficha na cena atual.");});
   }
 }
 function openSettings(){if(!isGM())return; settings??=new InspectorSettings();settings.render({force:true});}
@@ -102,5 +138,5 @@ Hooks.on("controlToken",(_token,controlled)=>{
   if(controlled&&get("autoOpen"))openQuick();
   else queueRefresh();
 });
-for(const hook of ["updateActor","updateToken","createToken","deleteToken","createItem","updateItem","deleteItem","createActiveEffect","updateActiveEffect","deleteActiveEffect","canvasReady"])Hooks.on(hook,queueRefresh);
+for(const hook of ["updateActor","deleteActor","updateToken","createToken","deleteToken","createItem","updateItem","deleteItem","createActiveEffect","updateActiveEffect","deleteActiveEffect","canvasReady"])Hooks.on(hook,queueRefresh);
 Hooks.once("ready",()=>{if(isGM())game.modules.get(ID).api={openBoard,openQuick,openSettings,addSelected:()=>addTokens(selected())};});

@@ -1,0 +1,35 @@
+<header class="api-card-header">
+  <img src="{{image}}" alt="">
+  <div><h3>{{name}}</h3><small>{{scene}}</small></div>
+  {{#if board}}<button type="button" data-remove="{{uuid}}" title="Remover do grupo"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+</header>
+{{#if hp}}
+<div class="api-health api-health-{{hp.level}}" title="Pontos de vida atuais e máximos">
+  <div class="api-health-label"><span><i class="fa-solid fa-heart-pulse"></i> Pontos de vida</span><strong>{{hp.value}}</strong></div>
+  <progress value="{{hp.percent}}" max="100" aria-label="Proporção de pontos de vida">{{hp.percent}}%</progress>
+</div>
+{{/if}}
+{{#if hero.length}}
+<div class="api-hero-grid">
+  {{#each hero}}<div class="api-metric" title="{{label}}"><i class="fa-solid {{icon}}"></i><strong>{{value}}</strong><span>{{short}}</span></div>{{/each}}
+</div>
+{{/if}}
+{{#each groups}}
+<details class="api-stat-group" data-group="{{label}}" open>
+  <summary><span>{{label}}</span><i class="fa-solid fa-chevron-down"></i></summary>
+  <div class="api-group-body">
+    {{#each rows}}
+    <div class="api-data api-field-{{id}}">
+      <div class="api-data-label" title="{{label}}"><i class="fa-solid {{icon}}"></i>{{short}}</div>
+      {{#if hasParts}}
+      <div class="api-chips">{{#each parts}}<span class="api-chip">{{label}}{{#if value}} <strong>{{value}}</strong>{{/if}}</span>{{/each}}</div>
+      {{else}}<span class="api-data-value {{#if empty}}api-muted{{/if}}">{{value}}</span>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+</details>
+{{/each}}
+{{#unless hasFields}}<p class="api-muted">Nenhum campo selecionado.</p>{{/unless}}
+{{#if board}}
+<footer class="api-actions api-card-footer"><button type="button" data-sheet="{{uuid}}"><i class="fa-solid fa-book-open"></i> Ficha</button><button type="button" data-focus="{{uuid}}" {{#unless canFocus}}disabled{{/unless}}><i class="fa-solid fa-location-crosshairs"></i> Localizar</button></footer>
+{{/if}}

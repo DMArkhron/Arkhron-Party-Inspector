@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — Visual inspector
+
+- Drag and drop world actors onto the party board, even without scene tokens.
+- Search, expandable statistic groups, health progress bars, metric cards and trait chips.
+- Source-aware sheet access and token location.
+- Preserve existing token roster and field preferences.
+
 ## 0.1.0 — Initial test build
 
 - Quick token inspector and persistent party board.
