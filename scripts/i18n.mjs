@@ -23,6 +23,7 @@ const entries=[
 ["Fogo","Fire","Fuego","Огонь"],["Frio","Cold","Frío","Холод"],["Ácido","Acid","Ácido","Кислота"],["Necrótico","Necrotic","Necrótico","Некротическая энергия"],["Radiante","Radiant","Radiante","Излучение"],["Veneno","Poison","Veneno","Яд"],["Psíquico","Psychic","Psíquico","Психическая энергия"],["Elétrico","Lightning","Relámpago","Электричество"],["Trovejante","Thunder","Trueno","Звук"],["Força","Force","Fuerza","Силовое поле"],["Contundente","Bludgeoning","Contundente","Дробящий"],["Perfurante","Piercing","Perforante","Колющий"],["Cortante","Slashing","Cortante","Рубящий"]
 ];
 const dictionary=new Map(entries.map(row=>[row[0],row]));
+export const translationKeys=Object.freeze([...dictionary.keys()]);
 export function translate(key,language="pt-BR"){
   const row=dictionary.get(key);const index={"pt-BR":0,en:1,es:2,ru:3}[language]??0;
   return row?.[index]??key;

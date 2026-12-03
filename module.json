@@ -2,15 +2,48 @@
   "id": "arkhron-party-inspector",
   "title": "Arkhron — Party Inspector",
   "description": "Painel de estatísticas de tokens e acompanhamento de grupo para D&D 5e.",
-  "version": "0.3.2",
-  "authors": [{"name": "DM Arkhron"}],
-  "compatibility": {"minimum": "14", "verified": "14", "maximum": "14"},
-  "relationships": {"systems": [{"id": "dnd5e", "type": "system", "compatibility": {"minimum": "5.3.0", "verified": "5.3.0"}}], "requires":[{"id":"arkhron-hub","type":"module","manifest":"https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json","compatibility":{"minimum":"0.2.0"}}]},
-  "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/inspector.css"],
+  "version": "0.4.0",
+  "authors": [
+    {
+      "name": "DM Arkhron"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.3.0",
+          "verified": "5.3.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "arkhron-hub",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json",
+        "compatibility": {
+          "minimum": "0.5.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/inspector.css"
+  ],
   "url": "https://github.com/DMArkhron/Arkhron-Party-Inspector",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/dist/arkhron-party-inspector-v0.3.2.zip",
+  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/dist/arkhron-party-inspector-v0.4.0.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Party-Inspector#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Party-Inspector/issues",
   "license": "LICENSE"

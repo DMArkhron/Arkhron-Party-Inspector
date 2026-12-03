@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0
+- Interface em português, inglês, espanhol e russo; idioma escolhido por cliente.
+
 ## 0.3.2 — Arkhron Hub
 
 - Requires Arkhron Hub 0.2.0 or newer.

@@ -1,4 +1,4 @@
-# Arkhron — Party Inspector 0.3.2
+# Arkhron — Party Inspector 0.4.0
 
 [English documentation](README-EN.md)
 
@@ -12,7 +12,7 @@ No Foundry, abra **Módulos Adicionais → Instalar Módulo** e cole o manifesto
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
 ```
 
-Ou baixe o [ZIP da versão 0.3.2](dist/arkhron-party-inspector-v0.3.2.zip) para instalação manual. Requer [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) 0.2.0 ou superior habilitado.
+Ou baixe o [ZIP da versão 0.4.0](dist/arkhron-party-inspector-v0.4.0.zip) para instalação manual. Requer [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) 0.5.0 ou superior habilitado.
 
 Feche o Foundry. Extraia a pasta arkhron-party-inspector dentro de Data/modules e reabra o aplicativo. Ative o módulo no mundo D&D 5e e recarregue.
 
@@ -37,3 +37,7 @@ CD de magia é a CD geral da ficha, não a CD específica de cada atividade. Um 
 ## Validação
 
 Testes de extração de dados incluídos. Execute `node --test tests/stats.test.mjs` dentro da pasta do módulo. O Foundry completo não foi executado no ambiente de desenvolvimento; teste primeiro em um mundo de sandbox.
+
+## Idioma / Language
+
+Em Configurações do jogo → Configurar módulos, escolha o idioma individual deste módulo: Português (Brasil), English, Español ou Русский. Recarregue o mundo quando solicitado. Nomes e conteúdo criados pelo mestre são preservados.

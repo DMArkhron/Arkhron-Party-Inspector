@@ -133,7 +133,7 @@ function refresh(){
 function queueRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,100);}
 Hooks.once("init",()=>{
   if(game.system.id!=="dnd5e")return;
-  game.settings.register(ID,"language",{name:"Party Inspector — Language / Idioma / Язык",hint:"Português • English • Español • Русский",scope:"client",config:true,type:String,choices:LANGUAGES,default:"pt-BR",requiresReload:true});
+  game.settings.register(ID,"language",{name:"Party Inspector — Language / Idioma / Язык",hint:"Português (Brasil) • English • Español • Русский",scope:"client",config:true,type:String,choices:LANGUAGES,default:"pt-BR",requiresReload:true});
   Handlebars.registerHelper("arkhronInspectorT",key=>tr(key));
   for(const [key,value] of Object.entries({quickFields:DEFAULT_QUICK,boardFields:DEFAULT_BOARD}))game.settings.register(ID,key,{scope:"client",config:false,type:Array,default:value,onChange:queueRefresh});
   game.settings.register(ID,"roster",{scope:"world",config:false,type:Array,default:[],onChange:queueRefresh});
