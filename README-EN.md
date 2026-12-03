@@ -1,8 +1,8 @@
 # Arkhron — Party Inspector
 
-[Português](README.md) | Early test version 0.4.0
+[Português](README.md) | Early test version 0.4.1
 
-A GM-only token and party statistics inspector for Foundry VTT 14 and D&D 5e 5.3.0. Requires Arkhron Hub 0.5.0 or newer. Interface in Brazilian Portuguese, English, Spanish and Russian.
+A GM-only token and party statistics inspector for Foundry VTT 14 and D&D 5e 5.3.0. Requires Arkhron Hub 0.6.0 or newer. Interface in Brazilian Portuguese, English, Spanish, Russian, German, French and Italian.
 
 ## Installation
 
@@ -12,7 +12,7 @@ Open Add-on Modules → Install Module and paste:
 https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json
 ```
 
-Alternatively, extract the versioned [ZIP](dist/arkhron-party-inspector-v0.4.0.zip) inside a folder named `arkhron-party-inspector` in Data/modules. Enable the module and Arkhron Hub in a D&D 5e world. All scene toolbar shortcuts are in the Hub.
+Alternatively, extract the versioned [ZIP](dist/arkhron-party-inspector-v0.4.1.zip) inside a folder named `arkhron-party-inspector` in Data/modules. Enable the module and Arkhron Hub in a D&D 5e world. All scene toolbar shortcuts are in the Hub.
 
 ## Features
 

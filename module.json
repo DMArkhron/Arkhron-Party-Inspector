@@ -2,7 +2,7 @@
   "id": "arkhron-party-inspector",
   "title": "Arkhron — Party Inspector",
   "description": "Painel de estatísticas de tokens e acompanhamento de grupo para D&D 5e.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "authors": [
     {
       "name": "DM Arkhron"
@@ -30,7 +30,7 @@
         "type": "module",
         "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json",
         "compatibility": {
-          "minimum": "0.5.0"
+          "minimum": "0.6.0"
         }
       }
     ]
@@ -43,7 +43,7 @@
   ],
   "url": "https://github.com/DMArkhron/Arkhron-Party-Inspector",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/dist/arkhron-party-inspector-v0.4.0.zip",
+  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Party-Inspector/main/dist/arkhron-party-inspector-v0.4.1.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Party-Inspector#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Party-Inspector/issues",
   "license": "LICENSE"
