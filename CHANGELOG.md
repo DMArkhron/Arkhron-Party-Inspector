@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.2
+- Título padronizado com a indicação [D&D5e]; ID, configurações e dependências preservados.
+
 ## 0.4.1
 - Adicionados Deutsch, Français e Italiano, completando os sete idiomas obrigatórios do ecossistema Arkhron.
 - Preferências de idioma existentes preservadas.
