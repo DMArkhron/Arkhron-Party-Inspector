@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.3
+- English is the default language for new users; existing preferences remain unchanged.
+
 ## 0.4.2
 - Título padronizado com a indicação [D&D5e]; ID, configurações e dependências preservados.
 

@@ -1,5 +1,5 @@
 export const LANGUAGES=Object.freeze({"pt-BR":"Português (Brasil)",en:"English",es:"Español",ru:"Русский",de:"Deutsch",fr:"Français",it:"Italiano"});
-const languageIndex=language=>Math.max(0,Object.keys(LANGUAGES).indexOf(language));
+const languageIndex=language=>(Object.hasOwn(LANGUAGES,language)?Object.keys(LANGUAGES).indexOf(language):Object.keys(LANGUAGES).indexOf("en"));
 const rows=[
 ["Grupo","Party","Grupo","Группа","Gruppe","Groupe","Gruppo"],
 ["Token","Token","Token","Токен","Token","Jeton","Token"],
@@ -145,7 +145,7 @@ const rows=[
 ];
 const dictionary=new Map(rows.map(r=>[r[0],r]));
 export const translationKeys=Object.freeze([...dictionary.keys()]);
-export function translate(key,language="pt-BR"){return dictionary.get(key)?.[languageIndex(language)]??key;}
+export function translate(key,language="en"){return dictionary.get(key)?.[languageIndex(language)]??key;}
 export function hasTranslation(key,language){return Object.hasOwn(LANGUAGES,language)&&typeof dictionary.get(key)?.[languageIndex(language)]==="string"&&!!dictionary.get(key)[languageIndex(language)].trim();}
 export function damageLabel(key,language){
   const names={acid:"Ácido",bludgeoning:"Contundente",cold:"Frio",fire:"Fogo",force:"Força",lightning:"Elétrico",necrotic:"Necrótico",piercing:"Perfurante",poison:"Veneno",psychic:"Psíquico",radiant:"Radiante",slashing:"Cortante",thunder:"Trovejante"};

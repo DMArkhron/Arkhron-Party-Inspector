@@ -5,7 +5,7 @@ const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
 const Base=HandlebarsApplicationMixin(ApplicationV2);
 const get=k=>game.settings.get(ID,k);
 const set=(k,v)=>game.settings.set(ID,k,v);
-const lang=()=>game.settings.get(ID,"language")??"pt-BR";
+const lang=()=>game.settings.get(ID,"language")??"en";
 const tr=key=>translate(key,lang());
 const isGM=()=>game.user?.isGM && game.system.id==="dnd5e";
 const selected=()=>canvas?.tokens?.controlled??[];
@@ -133,7 +133,7 @@ function refresh(){
 function queueRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,100);}
 Hooks.once("init",()=>{
   if(game.system.id!=="dnd5e")return;
-  game.settings.register(ID,"language",{name:"Party Inspector — Language / Idioma / Язык",hint:"Português (Brasil) • English • Español • Русский • Deutsch • Français • Italiano",scope:"client",config:true,type:String,choices:LANGUAGES,default:"pt-BR",requiresReload:true});
+  game.settings.register(ID,"language",{name:"Party Inspector — Language / Idioma / Язык",hint:"Português (Brasil) • English • Español • Русский • Deutsch • Français • Italiano",scope:"client",config:true,type:String,choices:LANGUAGES,default:"en",requiresReload:true});
   Handlebars.registerHelper("arkhronInspectorT",key=>tr(key));
   for(const [key,value] of Object.entries({quickFields:DEFAULT_QUICK,boardFields:DEFAULT_BOARD}))game.settings.register(ID,key,{scope:"client",config:false,type:Array,default:value,onChange:queueRefresh});
   game.settings.register(ID,"roster",{scope:"world",config:false,type:Array,default:[],onChange:queueRefresh});
